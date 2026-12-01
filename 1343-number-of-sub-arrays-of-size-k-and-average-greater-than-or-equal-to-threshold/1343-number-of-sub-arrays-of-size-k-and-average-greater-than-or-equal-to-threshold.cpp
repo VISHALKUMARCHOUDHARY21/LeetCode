@@ -1,38 +1,25 @@
 class Solution {
 public:
     int numOfSubarrays(vector<int>& arr, int k, int threshold) {
-        int n = arr.size();
-
-        int targetSum = k * threshold;
-
-        int low = 0;
-        int high = k - 1;
-        int sum = 0;
-        int res = 0;
+        int sum = 0, count = 0;
 
         // First window
-        for (int i = low; i <= high; i++) {
+        for (int i = 0; i < k; i++) {
             sum += arr[i];
         }
 
-        if (sum >= targetSum) {
-            res++;
+        if (sum >= k * threshold)
+            count++;
+
+        // Slide the window
+        for (int i = k; i < arr.size(); i++) {
+            sum += arr[i];
+            sum -= arr[i - k];
+
+            if (sum >= k * threshold)
+                count++;
         }
 
-        // Sliding window
-        while (high + 1 < n) {
-
-            sum -= arr[low];
-            low++;
-
-            high++;
-            sum += arr[high];
-
-            if (sum >= targetSum) {
-                res++;
-            }
-        }
-
-        return res;
+        return count;
     }
 };
